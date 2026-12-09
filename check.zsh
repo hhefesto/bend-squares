@@ -25,7 +25,7 @@ if (( $# )); then files=($@); else files=(Order.bend Square.bend Functor.bend Ba
   examples/bendbis/Prog.bend examples/bendbis/PROOF.bend
   examples/stack/Stack.bend examples/stack/PROOF.bend); fi
 log=$(mktemp)
-print -l -- $files | xargs -P ${P:-$(nproc)} -I{} $0 --one {} | tee $log
+print -l -- $files | xargs -P ${P:-$(nproc)} -I{} zsh $0 --one {} | tee $log
 n=$(grep -c ': ALL PROOFS CHECK' $log)
 print "$n of ${#files} files: ALL PROOFS CHECK (${MODE:---verdict})"
 rm -f $log

@@ -53,7 +53,7 @@ if (( $# )); then
   sel=(); for l in $all; do (( ${@[(Ie)${${(s:|||:)l}[2]}]} )) && sel+=($l); done; all=($sel)
 fi
 log=$(mktemp)
-print -rl -- $all | xargs -d '\n' -P ${P:-$(nproc)} -I{} $0 --one {} | tee $log
+print -rl -- $all | xargs -d '\n' -P ${P:-$(nproc)} -I{} zsh $0 --one {} | tee $log
 n=$(grep -c ': refused (' $log)
 print "$n of ${#all} mutants refused"
 rm -f $log
