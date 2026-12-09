@@ -1,4 +1,4 @@
-# bend-functor: the design, from the meanings
+# bend-squares: the design, from the meanings
 
 The user, 2026-12-08: "formalize the Functor approach into a bend library.
 We've been using the functor approach to get insight on translating back

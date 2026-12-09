@@ -1,10 +1,15 @@
-# bend-functor
+# bend-squares
 
-The functor approach to translating between two languages, as a Bend 2
-library: two languages, each a syntax with a meaning; translations each
-way; and the levels, as a ladder of claims each of which is a type whose
-inhabitants are proofs: meaning homomorphism, functor, the squares, the
-way back, adjunction, equivalence, and Free -| U. Stated and proved once,
+Functors, commuting squares, Galois connections and adjunctions between
+two programming languages, proved in Bend 2 and designed by Conal
+Elliott's Denotational Design.
+
+bend-squares is the functor approach to translating between two
+languages, as a Bend 2 library: two languages, each a syntax with a
+meaning; translations each way; and the levels, as a ladder of claims
+each of which is a type whose inhabitants are proofs: meaning
+homomorphism, functor, the squares, the way back, adjunction,
+equivalence, and Free -| U. Stated and proved once,
 generically (every definition takes the languages as templates), so a new
 pair of languages gets every level by instantiating it. Designed from the
 meanings first, after Conal Elliott's denotational design: DESIGN.md.
@@ -203,9 +208,11 @@ proof template's maps as defs' names, not lambdas.
 
 ## Next (needs the user's OK)
 
-Nothing is pushed or published. Proposed names: repository
-`bend-functor` (or `bend-adjoint`, `bend-squares`); hub package
-`hhefesto-functor@1.0.0` (`nix build .#hub`, entry `Functor.bend`; the
-flake's `hub` check proves it as it would be published, 25 files). To
-publish: `bend $(nix build .#hub --print-out-paths)/Functor.bend --publish
-hhefesto-functor@1.0.0` after `bend login`, which is public and permanent.
+Nothing is pushed or published. Names (the user, 12-08): repository
+`bend-squares` ("since there are several with one being the adjoint
+square"); hub package `hhefesto-squares@1.0.0` (`nix build .#hub`, entry
+`Functor.bend` over the library at `bend-squares/`; the flake's `hub`
+check proves it as it would be published, 25 files). To publish: `bend
+$(nix build .#hub --print-out-paths)/Functor.bend --publish
+hhefesto-squares@1.0.0` after `bend login`, which is public and
+permanent.

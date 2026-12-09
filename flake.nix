@@ -1,5 +1,5 @@
 {
-  description = "bend-functor: two languages, the translations between them and the levels of the functor approach (homomorphism, functor, squares, the way back, adjunction, equivalence; Free -| U), stated once in Bend, by denotational design";
+  description = "bend-squares: functors, squares, Galois connections and adjunctions between two languages, by Denotational Design: two languages, the translations between them and the levels of the functor approach (homomorphism, functor, squares, the way back, adjunction, equivalence; Free -| U), stated once in Bend, by denotational design";
 
   inputs = {
     # the pinned Bend (2.0.39, with BendTT for --verdict), as bend-libs
@@ -48,7 +48,7 @@
       };
       # run `script` in a writable copy of the source, with bend' on PATH
       inSource = name: bend': script:
-        pkgs.runCommand "bend-functor-${name}" {
+        pkgs.runCommand "bend-squares-${name}" {
           nativeBuildInputs = [ bend' pkgs.zsh pkgs.findutils pkgs.gnutar pkgs.gnugrep pkgs.coreutils ];
         } ''
           export HOME=$TMPDIR BEND_NO_TELEMETRY=1
@@ -62,18 +62,18 @@
       packages.${system} = {
         inherit bend bend40;
         # the library's source, to copy beside a Bend program
-        default = pkgs.runCommand "bend-functor" { } "mkdir -p $out; cp -r ${src}/. $out/";
+        default = pkgs.runCommand "bend-squares" { } "mkdir -p $out; cp -r ${src}/. $out/";
         # the package for the Bend hub, as it would be published (`bend
         # $(nix build .#hub --print-out-paths)/Functor.bend --publish
         # NAME@VERSION`; NOT published): the entry over the library at
-        # bend-functor/, the LICENSE beside the entry and the library
-        hub = pkgs.runCommand "bend-functor-hub" { } ''
-          mkdir -p $out/bend-functor
+        # bend-squares/, the LICENSE beside the entry and the library
+        hub = pkgs.runCommand "bend-squares-hub" { } ''
+          mkdir -p $out/bend-squares
           cp ${self}/hub/Functor.bend ${self}/LICENSE $out/
           cp ${self}/Order.bend ${self}/Square.bend ${self}/Functor.bend ${self}/Back.bend \
              ${self}/Galois.bend ${self}/Adj.bend ${self}/Equiv.bend ${self}/Free.bend \
-             ${self}/LICENSE $out/bend-functor/
-          cp -r ${self}/examples $out/bend-functor/
+             ${self}/LICENSE $out/bend-squares/
+          cp -r ${self}/examples $out/bend-squares/
         '';
       };
 
@@ -90,7 +90,7 @@
         mutants-upstream = inSource "mutants-upstream" bend40 "zsh ./mutants.zsh";
         # the hub's package checks as it would be published: its entry and
         # all it imports, under --verdict, and nothing else is in it
-        hub = pkgs.runCommand "bend-functor-hub-check" { nativeBuildInputs = [ bend pkgs.findutils pkgs.coreutils pkgs.gnugrep ]; } ''
+        hub = pkgs.runCommand "bend-squares-hub-check" { nativeBuildInputs = [ bend pkgs.findutils pkgs.coreutils pkgs.gnugrep ]; } ''
           export HOME=$TMPDIR BEND_NO_TELEMETRY=1
           cp -r ${self.packages.${system}.hub} w
           chmod -R u+w w
