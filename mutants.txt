@@ -97,6 +97,7 @@ drop|||Order.mapM.inv|||Order.bend|||Order.bend|||mapM.inv|||dl|||without a left
 drop|||Order.mapM.back|||Order.bend|||Order.bend|||mapM.back|||dl|||without a left inverse a value does not come back
 drop|||Order.mapM.ret|||Order.bend|||Order.bend|||mapM.ret|||fi|||a map that moves values moves answers
 drop|||Order.bind.sq|||Order.bend|||Order.bend|||bind.sq|||ih|||continuations that disagree make binds that disagree
+sub|||order.same.refl|||Order.bend|||Order.bend|||-p: S) -> Same(~S, ~X, ~Y, ~m, p, p):|||-p: S, -q: S) -> Same(~S, ~X, ~Y, ~m, p, q):|||two programs need not mean the same
 sub|||order.le.refl|||Order.bend|||Order.bend|||-p: S) -> Le(~S, ~X, ~Y, ~m, p, p):|||-p: S, -q: S) -> Le(~S, ~X, ~Y, ~m, p, q):|||a program is not below every program
 sub|||order.mapM.id|||Order.bend|||Order.bend|||{mapM(~A, ~A, ~(v => v), r) == r : Maybe<&2, A>}|||{mapM(~A, ~A, ~(v => v), r) == None{} : Maybe<&2, A>}|||an answer through the identity is itself, not None
 sub|||order.mapM.comp|||Order.bend|||Order.bend|||== mapM(~A, ~C, ~(v => g(f(v))), r) : Maybe<&2, C>}|||== mapM(~A, ~C, ~(v => g(f(v))), None{}) : Maybe<&2, C>}|||an answer is not None
