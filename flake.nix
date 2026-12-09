@@ -42,6 +42,7 @@
         fileset = lib.fileset.unions [
           ./Order.bend ./Square.bend ./Functor.bend ./Back.bend
           ./Galois.bend ./Adj.bend ./Equiv.bend ./Free.bend
+          ./Rel.bend ./RSquare.bend ./RAdj.bend ./Fuel.bend ./RNat.bend
           ./examples ./hub ./LICENSE
           ./check.zsh ./mutants.zsh ./mutants.txt
         ];
@@ -63,15 +64,18 @@
         inherit bend bend40;
         # the library's source, to copy beside a Bend program
         default = pkgs.runCommand "bend-squares" { } "mkdir -p $out; cp -r ${src}/. $out/";
-        # the package for the Bend hub, as published (`bend
-        # $(nix build .#hub --print-out-paths)/Functor.bend --publish
-        # hhefesto-squares@1.0.0.0`, 12-08): the entry over the library at
-        # bend-squares/, the LICENSE beside the entry and the library
+        # the package for the Bend hub (`bend $(nix build .#hub
+        # --print-out-paths)/Functor.bend --publish hhefesto-squares@VERSION`;
+        # 1.0.0.0 published 12-08 at 959f9c7, without the relational layer;
+        # this tree's entry says 1.1.0.0, NOT published): the entry over the
+        # library at bend-squares/, the LICENSE beside the entry and the
+        # library
         hub = pkgs.runCommand "bend-squares-hub" { } ''
           mkdir -p $out/bend-squares
           cp ${self}/hub/Functor.bend ${self}/LICENSE $out/
           cp ${self}/Order.bend ${self}/Square.bend ${self}/Functor.bend ${self}/Back.bend \
              ${self}/Galois.bend ${self}/Adj.bend ${self}/Equiv.bend ${self}/Free.bend \
+             ${self}/Rel.bend ${self}/RSquare.bend ${self}/RAdj.bend ${self}/Fuel.bend ${self}/RNat.bend \
              ${self}/LICENSE $out/bend-squares/
           cp -r ${self}/examples $out/bend-squares/
         '';
@@ -99,7 +103,7 @@
           grep -qx 'ALL PROOFS CHECK' log
           find . -type f ! -name log | sort > ../files
           cat ../files
-          test "$(wc -l < ../files)" = 25
+          test "$(wc -l < ../files)" = 34
           touch $out
         '';
       };
