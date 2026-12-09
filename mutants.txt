@@ -304,3 +304,29 @@ sub|||rec.int.unit.not.rel|||examples/cata/rec/LAWS.bend|||examples/cata/rec/PRO
 sub|||rec.int.not.left.rel|||examples/cata/rec/LAWS.bend|||examples/cata/rec/PROOF.bend|||  for hl: K.HomL(~CL.ZTm, ~C.BTm, ~(p => q => R.RLe(~CL.ZTm, ~C.ZV, ~C.ZV, ~(p => x => y => R.PGraph(~CL.ZTm, ~C.ZV, ~C.ZV, ~CL.mz, p, x, y)), p, q)), ~(p => q => R.RLe(~C.BTm, ~C.BV, ~C.BV, ~(p => x => y => R.PGraph(~C.BTm, ~C.BV, ~C.BV, ~CL.mb, p, x, y)), p, q)), ~CL.Fz, ~CL.Gz)|||  for hl: K.HomL(~CL.ZTm, ~C.BTm, ~(p => q => Unit), ~(p => q => R.RLe(~C.BTm, ~C.BV, ~C.BV, ~(p => x => y => R.PGraph(~C.BTm, ~C.BV, ~C.BV, ~CL.mb, p, x, y)), p, q)), ~CL.Fz, ~CL.Gz)|||with the order on Int programs trivial (Unit), HomL holds: no Empty from it
 sub|||rec.graph.adj.FG.l|||examples/cata/rec/LAWS.bend|||examples/cata/rec/PROOF.bend|||  K.HomL(~C.HTm, ~C.BTm, ~(p => q => R.RLe(~C.HTm, ~C.HV, ~C.HV, ~(p => x => y => R.PGraph(~C.HTm, ~C.HV, ~C.HV, ~CL.mh, p, x, y)), p, q)), ~(p => q => R.RLe(~C.BTm, ~C.BV, ~C.BV, ~(p => x => y => R.PGraph(~C.BTm, ~C.BV, ~C.BV, ~CL.mb, p, x, y)), p, q)), ~C.F, ~C.G)|||  K.HomL(~CL.ZTm, ~C.BTm, ~(p => q => R.RLe(~CL.ZTm, ~C.ZV, ~C.ZV, ~(p => x => y => R.PGraph(~CL.ZTm, ~C.ZV, ~C.ZV, ~CL.mz, p, x, y)), p, q)), ~(p => q => R.RLe(~C.BTm, ~C.BV, ~C.BV, ~(p => x => y => R.PGraph(~C.BTm, ~C.BV, ~C.BV, ~CL.mb, p, x, y)), p, q)), ~CL.Fz, ~CL.Gz)|||F -| G at Int: refuted (int.not.left.rel)
 sub|||rec.graph.adj.FG.r|||examples/cata/rec/LAWS.bend|||examples/cata/rec/PROOF.bend|||  K.HomR(~C.HTm, ~C.BTm, ~(p => q => R.RLe(~C.HTm, ~C.HV, ~C.HV, ~(p => x => y => R.PGraph(~C.HTm, ~C.HV, ~C.HV, ~CL.mh, p, x, y)), p, q)), ~(p => q => R.RLe(~C.BTm, ~C.BV, ~C.BV, ~(p => x => y => R.PGraph(~C.BTm, ~C.BV, ~C.BV, ~CL.mb, p, x, y)), p, q)), ~C.F, ~C.G)|||  K.HomR(~C.HTm, ~C.BTm, ~(p => q => R.RLe(~C.HTm, ~C.HV, ~C.HV, ~(p => x => y => R.PGraph(~C.HTm, ~C.HV, ~C.HV, ~CL.mh, p, x, y)), p, q)), ~(p => q => R.RLe(~C.BTm, ~C.BV, ~C.BV, ~(p => x => y => R.PGraph(~C.BTm, ~C.BV, ~C.BV, ~CL.mb, p, x, y)), p, q)), ~C.F.tot, ~C.G)|||F.tot is no left adjoint (examples/cata's tot.not.left)
+
+# RNat.bend, away from 0: Nat's laws, the run's invariants, the agreement
+sub|||rnat.add.zero.r|||RNat.bend|||RNat.bend|||def add.zero.r(a: Nat) -> {Nat.add(a, 0n) == a : Nat}:|||def add.zero.r(a: Nat) -> {Nat.add(a, 1n) == a : Nat}:|||a + 1 is not a
+sub|||rnat.add.succ.r|||RNat.bend|||RNat.bend|||def add.succ.r(a: Nat, -b: Nat) -> {Nat.add(a, 1n+b) == 1n+Nat.add(a, b) : Nat}:|||def add.succ.r(a: Nat, -b: Nat) -> {Nat.add(a, 1n+b) == Nat.add(a, b) : Nat}:|||a + (1 + b) is one more than a + b
+sub|||rnat.add.comm|||RNat.bend|||RNat.bend|||def add.comm(a: Nat, +b: Nat) -> {Nat.add(a, b) == Nat.add(b, a) : Nat}:|||def add.comm(a: Nat, +b: Nat) -> {Nat.add(a, b) == Nat.add(b, b) : Nat}:|||a + b is not b + b (a = 0, b = 1)
+sub|||rnat.add.assoc|||RNat.bend|||RNat.bend|||def add.assoc(a: Nat, -b: Nat, -c: Nat) -> {Nat.add(Nat.add(a, b), c) == Nat.add(a, Nat.add(b, c)) : Nat}:|||def add.assoc(a: Nat, -b: Nat, -c: Nat) -> {Nat.add(Nat.add(a, b), c) == Nat.add(b, Nat.add(b, c)) : Nat}:|||(0 + b) + c is not b + (b + c) for b > 0
+drop|||RNat.lt.of.add|||RNat.bend|||RNat.bend|||lt.of.add|||h|||r need not be at most bp
+drop|||RNat.lt.add.not|||RNat.bend|||RNat.bend|||lt.add.not|||e|||Empty is not provable
+drop|||RNat.lt.move|||RNat.bend|||RNat.bend|||lt.move|||e|||y need not be x
+drop|||RNat.go.lt|||RNat.bend|||RNat.bend|||go.lt|||h|||a remainder that starts above bp stays above it
+drop|||RNat.step.z|||RNat.bend|||RNat.bend|||step.z|||e0|||R0 need not be r
+drop|||RNat.step.s|||RNat.bend|||RNat.bend|||step.s|||ih|||L need not be the run's
+drop|||RNat.go.eq|||RNat.bend|||RNat.bend|||go.eq|||h|||with r + m not bp, a quotient step adds the wrong amount
+drop|||RNat.qr.succ|||RNat.bend|||RNat.bend|||qr.succ|||u|||p1 need not be p2
+drop|||RNat.qr.uniq|||RNat.bend|||RNat.bend|||qr.uniq|||l2|||with r2 = b allowed, 1 * b + 0 = 0 * b + b and 1 is not 0
+drop|||RNat.div.single|||RNat.bend|||RNat.bend|||div.single|||e2|||q2 need not be a quotient
+drop|||RNat.mod.single|||RNat.bend|||RNat.bend|||mod.single|||e2|||r2 need not be a remainder
+sub|||rnat.pair.eta|||RNat.bend|||RNat.bend|||def pair.eta(p: Nat & Nat) -> {p == (Pair.fst(Nat, Nat, p), Pair.snd(Nat, Nat, p)) : Nat & Nat}:|||def pair.eta(p: Nat & Nat) -> {p == (Pair.snd(Nat, Nat, p), Pair.fst(Nat, Nat, p)) : Nat & Nat}:|||a pair is not its halves swapped (1, 0)
+sub|||rnat.divmod.sound|||RNat.bend|||RNat.bend|||def divmod.sound(+a: Nat, +bp: Nat) -> DivMod(a, 1n+bp, Pair.fst(Nat, Nat, Nat.divmod(a, 1n+bp)), Pair.snd(Nat, Nat, Nat.divmod(a, 1n+bp))):|||def divmod.sound(+a: Nat, +bp: Nat) -> DivMod(a, bp, Pair.fst(Nat, Nat, Nat.divmod(a, 1n+bp)), Pair.snd(Nat, Nat, Nat.divmod(a, 1n+bp))):|||divisor off by one: 1 divmod 1 is (1, 0), and 0 < 0 is false
+drop|||RNat.divmod.agree.go|||RNat.bend|||RNat.bend|||divmod.agree.go|||u|||the halves need not be q and r
+drop|||RNat.divmod.agree|||RNat.bend|||RNat.bend|||divmod.agree|||e|||(q, r) need not be a pair of the relation
+drop|||RNat.divmod.agree.r|||RNat.bend|||RNat.bend|||divmod.agree.r|||e|||(q, r) need not be Nat.divmod's answer
+drop|||RNat.div.agree|||RNat.bend|||RNat.bend|||div.agree|||e|||q need not be a quotient
+drop|||RNat.div.agree.r|||RNat.bend|||RNat.bend|||div.agree.r|||e|||q need not be Nat.divmod's first
+drop|||RNat.mod.agree|||RNat.bend|||RNat.bend|||mod.agree|||e|||r need not be a remainder
+drop|||RNat.mod.agree.r|||RNat.bend|||RNat.bend|||mod.agree.r|||e|||r need not be Nat.divmod's second
