@@ -85,7 +85,7 @@ def ext.post(~A: Data, ~M: Data, ~op: M -> M -> M, ~e: M, ~f: A -> M, ~N: Data, 
 # Meanings as actions ------------------------------------------------------------
 
 # a program's meaning: each op's step, after the ones before
-def act(~A: Data, ~X: Data, ~step: A -> X -> X, xs: List<&2, A>, s: X) -> X:
+def act(~A: Data, ~X: Type, ~step: A -> X -> X, xs: List<&2, A>, s: X) -> X:
   match xs:
     case Nil{}:
       s
@@ -93,7 +93,7 @@ def act(~A: Data, ~X: Data, ~step: A -> X -> X, xs: List<&2, A>, s: X) -> X:
       act(~A, ~X, ~step, t, step(x, s))
 
 # a homomorphism: p ++ q means q after p
-def act.app(~A: Data, ~X: Data, ~step: A -> X -> X, xs: List<&2, A>, ys: List<&2, A>, s: X) -> {act(~A, ~X, ~step, List.append(&2, A, xs, ys), s) == act(~A, ~X, ~step, ys, act(~A, ~X, ~step, xs, s)) : X}:
+def act.app(~A: Data, ~X: Type, ~step: A -> X -> X, xs: List<&2, A>, ys: List<&2, A>, s: X) -> {act(~A, ~X, ~step, List.append(&2, A, xs, ys), s) == act(~A, ~X, ~step, ys, act(~A, ~X, ~step, xs, s)) : X}:
   match xs:
     case Nil{}:
       {==}
