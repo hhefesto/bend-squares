@@ -138,8 +138,34 @@ square for every program once it has one for each op (`ops.sq`,
   the others for every op type and fuse. And two template lambdas that
   differ only in a bound name are two different specializations to the
   kernel: the library writes each lambda one way everywhere.
-- **Meanings are total Bend functions.** A language's meaning must end on
-  every program and input, so a language whose programs may run forever
-  (Haskell's general recursion, cata's REC) is not a library language as
-  it stands: it needs a relational meaning (an answer within k steps, for
-  some k). Not done: see README, "What the proofs do not say".
+- **Meanings are total Bend functions; relations for the rest.** A
+  function-level meaning must end on every program and input, so a
+  language whose programs may run forever (Haskell's general recursion,
+  cata's REC) is not a function-level language. Its meaning is a relation
+  instead (Rel.bend: the pairs a program can end with, ordered by
+  inclusion), the union over n of what it reaches within n steps
+  (Fuel.bend: fuel is how the meaning is approximated, not part of it).
+  The function-level library is the single-valued case (le.of, ref.of,
+  adj.l.of, ...). Bend's types of relations are `X -> Y -> Type`; with no
+  quotients and no extensionality, "the same relation" is inclusion both
+  ways, pointwise.
+- **A modelling choice, argued and not proved.** A fuelled def (cata's
+  `def` with its fuel and default) is given the relational meaning of its
+  run with the fuel as the approximation's index and *without* its own
+  fuel and default: where its fuel runs out it has no pair, and the
+  default it answers there is not one of its meaning
+  (examples/cata/rec/Lang.bend). That this is the right meaning is a
+  choice: it is the Haskell program's meaning that the def is meant to
+  implement (Haskell's `until` never answers the default), and it is the
+  choice under which F -| G holds for every loop. What is proved is what
+  follows from it, and the other choice's failure: the deployed def is
+  its run at its own fuel with the default filled in (bl.fill,
+  def.sound), and with the default as a pair F is no left adjoint at any
+  fuel (fuel.not.left). That nothing else should count is argued here,
+  not proved.
+- **Nat.div and Nat.mod by name.** Away from 0, RNat.bend proves Div and
+  Mod agree with Nat.divmod's halves (Pair.fst, Pair.snd). Nat.div and
+  Nat.mod are those halves by their one-line definitions, but 2.0.39
+  takes them with Pair.fst and Pair.snd and upstream 0e2f38f7 with
+  Nat.div.go and Nat.mod.go: a proof that unfolds Nat.div checks under one
+  bend and not the other (tried), so the statements name the halves.

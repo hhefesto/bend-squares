@@ -34,23 +34,41 @@ Source: https://github.com/hhefesto/bend-squares. On the Bend hub as
 | `Galois.bend` | 5 | adjunctions of preorders: the hom-set bijection (`HomL`, `HomR`) from unit, counit and monotone maps and back; triangles; composition; uniqueness; equivalence |
 | `Adj.bend` | 5 | F -| G at languages, each half from half of the squares and half of the round trips (`adj.l`, `adj.r`); unit, counit; how an adjunction is refuted (`adj.not.l`, `adj.not.r`, `le.not`) |
 | `Equiv.bend` | 6 | exact squares and values that come back both ways give F -| G and G -| F, unit and counit invertible |
+| `Rel.bend` | 0, relations | a program means the pairs (input, answer) it can end with; ordered by inclusion (`RLe`); the algebra of relations (inclusion, composition, converse, identity, graphs of functions); a function-level meaning is the single-valued case (`PGraph`; Order's `Le` is `RLe` there: `le.of`, `of.le`) |
+| `RSquare.bend` | 2, 3, relations | a translation means a square of relations (`RSq.at`) or its halves (`RRef.at`: it refines; `RBack.at`: it has only its source's pairs); Square.bend's halves are these at the graphs |
+| `RAdj.bend` | 5, relations | F -\| G between relation preorders, each half from half of the squares and round trips (`radj.l`, `radj.r`, `radj.homL`, `radj.homR`); refutations; Adj.bend is the single-valued case |
+| `Fuel.bend` | fuel | fuel as approximation: a meaning is the union over n of what a program reaches within n steps (`Lim`, `lim.in`, `lim.least`); per-n laws, with a fuel shift, give the unions' order, halves and F -\| G |
+| `RNat.bend` | 0, relations | Natural's partial -, div and mod as relations with no pair where undefined (`Sub`, `Div`, `Mod`); Bend's total Nat.sub, Nat.div, Nat.mod refine them and have pairs they lack; away from 0, Div and Mod agree exactly with Nat.divmod (`divmod.agree`) |
+| `examples/cata/rec/` | 0 to 6 | cata's general recursion (Haskell's `until`, cata's fuelled def, G's Haskell for it) through the relations: F -\| G and G -\| F for every loop, stopping or not; the default a fuelled def answers where its fuel runs out breaks the adjunction (refuted, at every fuel); F -\| G at Int refuted again, relationally |
 | `examples/cata/` | all | cata's fragment (a copy of cata's adj/Core.bend's first part and its squares' proofs): every level, F.tot no left adjoint, F -| G false at Int |
 | `examples/ana/` | 1-6 | ana's Kern.bend with op type, store, op meaning and fuse as templates: ana's laws, C and low an adjoint equivalence, C the unique fold into (kernel programs, join) |
 | `examples/bendbis/` | 1-6 | a toy with bendbis-laws impl/adj's shape: G the lowering as a fold over declarations, F the inclusion, an equivalence; F(G(q)) is not q |
 | `examples/stack/` | 1-3 | the worked example: expressions and a stack machine, written from nothing (below) |
-| `hub/Functor.bend` | | the Bend hub package's entry: imports every module (published as `hhefesto-squares@1.0.0.0`) |
+| `hub/Functor.bend` | | the Bend hub package's entry: imports every module (`hhefesto-squares@1.0.0.0` is published, without the relational layer; this tree's entry says 1.1.0.0, not published) |
 
 ## Checking
 
 Every module and every example's proofs, `bend FILE --verdict`, all at
 once (each file is independent of the others' runs):
 
-    BEND=/path/to/bend ./check.zsh          # 18 files
-    BEND=/path/to/bend ./mutants.zsh        # 150 mutants, each in its own copy
+    BEND=/path/to/bend ./check.zsh          # 26 files
+    BEND=/path/to/bend ./mutants.zsh        # 312 mutants, each in its own copy
     nix flake check                         # both, with both bends, and the hub package
 
-Measured 2026-12-08 on delfos (8 cores, inside mugen-rw.slice; peak memory
-of the slice 1.3 GB):
+With the relational layer, measured 2026-12-08 on olimpo (inside
+mugen-rw.slice: 3 GB, 2 CPUs, `P=2`):
+
+| run | Bend 2.0.39 | upstream 0e2f38f7 |
+|---|---|---|
+| `check.zsh` (`--verdict`) | 26 of 26 ALL PROOFS CHECK | 26 of 26 ALL PROOFS CHECK |
+| `mutants.zsh` (`--check-only`) | 312 of 312 refused | 312 of 312 refused |
+| `nix build .#checks.x86_64-linux.hub` | ALL PROOFS CHECK, 34 files | |
+
+The flake's other checks (proofs, modules, mutants, with both bends) were
+not run through nix for the relational layer: nix runs them outside the
+slice on every core, so the same scripts were run directly instead (the
+table above). For 1.0.0.0, measured 2026-12-08 on delfos (8 cores, inside
+mugen-rw.slice; peak memory of the slice 1.3 GB):
 
 | run | Bend 2.0.39 | upstream 0e2f38f7 |
 |---|---|---|
@@ -93,6 +111,13 @@ Nothing in this library is only tested.
 its lemmas at (Nat, +, 0), there so that the kernel has a model of each
 template; they are examples, not laws.
 
+The relational layer: Rel 45 lemmas, RSquare 14, RAdj 15, Fuel 16 (its
+`model.*` are examples), RNat 41 (17, and 24 for the agreement away from
+0: Nat's laws, Nat.divmod's invariants, uniqueness, `divmod.sound`,
+`divmod.agree`, `div.agree`, `mod.agree` and their `.r`): 131 lemmas,
+131 mutants refused (one each: a needed hypothesis made vacuous, or a
+false statement where a lemma has none).
+
 ### The instances (`examples/*/LAWS.bend`, proved in `PROOF.bend`)
 
 | level | cata (Haskell, Bend) | ana (programs, kernel programs) | bendbis (upstream, bendbis) | stack (expressions, code) |
@@ -106,11 +131,64 @@ template; they are examples, not laws.
 | refuted (proved: Empty) | `tot.below`, `tot.not`, `tot.not.left` (F.tot is no left adjoint of G); `int.unit.not`, `int.not.left` (F -\| G at Int, off by -1) | | | |
 | laws / mutants refused | 31 / 31 | 18 / 18 | 18 / 18 | 7 / 7 |
 
+examples/cata/rec (cata's loops, relational): fuel `ah.step`, `ab.step`,
+`ah.mono`, `ab.mono`; the deployed defs `bl.fill`, `gl.fill`,
+`def.sound`; squares per n `run.F`, `run.G`; the unions' halves `ref.F`,
+`back.F`, `ref.G`, `back.G`; adjunction and equivalence `adj.FG.l`,
+`adj.FG.r`, `unit`, `counit`, `adj.GF.l`, `adj.GF.r`; the loop that never
+stops `hn.nopair`, `Fhn.nopair`, `hn.default`; refuted `fuel.not.left`
+(with the default as a pair, F is no left adjoint at any fuel); Natural's
+partial operations `sub.h.l`, `sub.h.r`, `div0.h`, `mod0.h`; Int refuted
+`int.unit.not.rel`, `int.not.left.rel`; the function-level case
+`graph.adj.FG.l`, `graph.adj.FG.r`: 31 laws, 31 mutants refused.
+
 ana's laws with `t.` are at the toy instance (Kern.bend's `Op`, `t.step`,
 `t.fuse`); the rest hold for every op type, store, op meaning and fusion
 rule. cata's Int counterexample is in both forms: refuted as a law
 (`int.not.left`: F -| G at Int gives Empty), and claimed as one (mutant
 `cata.int.adj`: `adj.FG.l` at Int), which the checker refuses.
+
+## Relations and fuel, in plain words
+
+Why relations. At function level a program means a function from inputs
+to `Maybe` answers, and the function must be a total Bend function. A
+program that may run forever (Haskell's `until p s`, or any general
+recursion) has no such function: Bend cannot compute "never". The usual
+patch is fuel (run at most n steps) and a default answer where the fuel
+runs out, and the default is what broke cata's adjunction: it is a value
+the Haskell program never answers. So in the relational layer a program
+means the set of (input, answer) pairs it can end with. A program that
+never stops at x simply has no pair at x: no default, no error value.
+Natural's `-`, `div` and `mod` become relations the same way, with no
+pair where they are undefined (RNat.bend).
+
+What fuel means now. Fuel is not part of the meaning; it is how the
+meaning is approximated. Within n steps a program reaches some pairs
+(more with more steps: `AStep`, `amono`), and its meaning is the union
+over all n (`Lim`). Laws are proved per n, possibly with a fuel shift (a
+translation may need more steps than its source), and Fuel.bend turns
+them into laws of the unions: the order, the squares' halves, and F -| G.
+A fuelled def as deployed (cata's, with its fuel 2^32 - 1 and its
+default) is then its run at its own fuel, the default filled in where
+that run is out (`bl.fill`, `def.sound` in examples/cata/rec).
+
+What is proved (`--verdict` under both bends, a refused mutant for each):
+the relational layer's lemmas; the function-level library is its
+single-valued case (`le.of`, `of.le`, `ref.of`, `back.of`, `adj.l.of`,
+`adj.r.of`, ...); for cata's loops, F -| G and G -| F hold for every
+loop, the ones that never stop included; the loop that never stops has
+no pair, nor does F's def of it, while the deployed def answers its
+default 0 at every fuel; with that default counted as a pair, F is no
+left adjoint at any fuel (`fuel.not.left`); F -| G at Int stays false;
+and, away from 0, Div and Mod are exactly Bend's Nat.divmod.
+
+What is only argued, not proved: that the relational meaning is the
+right one, i.e. that a fuelled def's own fuel and its default are not
+part of what it means (a modelling choice: DESIGN.md); that each mutant
+is wrong (mutants.txt). And `div`/`mod` agreement is stated for
+Nat.divmod's halves, which Nat.div and Nat.mod are by their one-line
+definitions, not for Nat.div and Nat.mod by name (the two bends define
+them through different projections, so one proof cannot unfold both).
 
 ## What the proofs do not say
 
@@ -131,14 +209,18 @@ The library:
    lists of ops. For any other syntax (cata's terms) it is a law per
    constructor and the squares an induction the instance does on its own
    syntax.
-4. **A language's meaning must be a total Bend function.** A language
-   whose programs may run forever (Haskell's general recursion) is not
-   one as it stands. cata's REC (fuel: F -| G for the programs that stop
-   within the fuel, refuted for one that never stops) is not re-expressed;
-   neither are cata's LAZY, HSINT, CATA (GHC-checked data), `agree` and G
-   -| F at Int under it, or its certificates. The shape REC has (F more
-   defined than h: one half of the adjunction and not the other) is the
-   library's `Ref.at` without `Back.at`, shown by F.tot.
+4. **Programs that may run forever need the relational layer.** At
+   function level a meaning is a total Bend function, so a language
+   whose programs may run forever (Haskell's general recursion) is not one
+   as it stands; Rel.bend and Fuel.bend give it a relational meaning (see
+   "Relations and fuel" above), and examples/cata/rec re-expresses cata's
+   REC that way. That a fuelled def's own fuel and default are outside its
+   relational meaning is a modelling choice, argued and not proved
+   (DESIGN.md). Not re-expressed: cata's LAZY, HSINT, CATA (GHC-checked
+   data), `agree` and G -| F at Int under it, and its certificates.
+   Relations are ordered by inclusion and stated pointwise, as functions
+   are; Bend has no quotients either, so "the same relation" is inclusion
+   both ways.
 5. **Kernel limits found here** (DESIGN.md): templates that are lambdas in
    a proof template's type, and template lambdas that differ in a bound
    name, are out of BendTT's scope; ana's Free-route laws are at a toy
@@ -236,3 +318,9 @@ Tested on 2026-12-08 with Bend 2.0.39, in a directory of its own with an
 empty `BEND_LIB`: a file importing only the package fetched its 25
 files, printed ALL PROOFS CHECK under `--verdict` and ran. The hub's
 versions have four parts (`1.0.0.0`), as `hhefesto-deck@1.0.0.0`.
+
+1.0.0.0 does not hold the relational layer. This tree's entry
+(hub/Functor.bend) imports it and examples/cata/rec too, and says
+1.1.0.0: `nix build .#checks.x86_64-linux.hub` checks that package (34
+files, ALL PROOFS CHECK under 2.0.39). It is NOT published: publishing
+1.1.0.0 is public and permanent and waits for the user's OK.
