@@ -22,6 +22,7 @@ fi
 if (( $# )); then files=($@); else files=(Order.bend Square.bend Functor.bend Back.bend Galois.bend Adj.bend Equiv.bend Free.bend
   Rel.bend RSquare.bend RAdj.bend Fuel.bend RNat.bend
   examples/cata/Core.bend examples/cata/Facts.bend examples/cata/Lang.bend examples/cata/PROOF.bend
+  examples/cata/rec/Loop.bend examples/cata/rec/Lang.bend examples/cata/rec/PROOF.bend
   examples/ana/Kern.bend examples/ana/PROOF.bend
   examples/bendbis/Prog.bend examples/bendbis/PROOF.bend
   examples/stack/Stack.bend examples/stack/PROOF.bend); fi
