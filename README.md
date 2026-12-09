@@ -19,7 +19,8 @@ and bendbis) and ana (programs and kernel programs) did one by one; each
 is re-expressed in `examples/`, with cata's Int counterexample proved as a
 refutation and kept as a mutant the checker refuses.
 
-Local only: nothing is pushed or published (see "Next" at the end).
+Source: https://github.com/hhefesto/bend-squares. On the Bend hub as
+`hhefesto-squares@1.0.0.0` (see "From the Bend hub" at the end).
 
 ## The modules, one line each
 
@@ -37,7 +38,7 @@ Local only: nothing is pushed or published (see "Next" at the end).
 | `examples/ana/` | 1-6 | ana's Kern.bend with op type, store, op meaning and fuse as templates: ana's laws, C and low an adjoint equivalence, C the unique fold into (kernel programs, join) |
 | `examples/bendbis/` | 1-6 | a toy with bendbis-laws impl/adj's shape: G the lowering as a fold over declarations, F the inclusion, an equivalence; F(G(q)) is not q |
 | `examples/stack/` | 1-3 | the worked example: expressions and a stack machine, written from nothing (below) |
-| `hub/Functor.bend` | | the Bend hub package's entry: imports every module (prepared, not published) |
+| `hub/Functor.bend` | | the Bend hub package's entry: imports every module (published as `hhefesto-squares@1.0.0.0`) |
 
 ## Checking
 
@@ -206,13 +207,32 @@ Two rules the kernel needs: write a template lambda the same way
 everywhere (`~(v => v)`, never `~(w => w)` for the same map), and pass a
 proof template's maps as defs' names, not lambdas.
 
-## Next (needs the user's OK)
+## From the Bend hub
 
-Nothing is pushed or published. Names (the user, 12-08): repository
-`bend-squares` ("since there are several with one being the adjoint
-square"); hub package `hhefesto-squares@1.0.0` (`nix build .#hub`, entry
-`Functor.bend` over the library at `bend-squares/`; the flake's `hub`
-check proves it as it would be published, 25 files). To publish: `bend
-$(nix build .#hub --print-out-paths)/Functor.bend --publish
-hhefesto-squares@1.0.0` after `bend login`, which is public and
-permanent.
+The name (the user, 12-08): `bend-squares`, "since there are several
+with one being the adjoint square". The library is published as
+`hhefesto-squares@1.0.0.0` (`0x0e34ba1cf6853295f057fdd5402b7301`: 25
+files, the package `nix build .#hub` makes at 959f9c7, with the MIT
+`LICENSE`; public and permanent), by `bend $(nix build .#hub
+--print-out-paths)/Functor.bend --publish hhefesto-squares@1.0.0.0`
+under Bend 2.0.39. `--publish` printed
+
+```python
+import hhefesto-squares@1.0.0.0/Functor.bend as Functor
+```
+
+which is the package's entry (`hub/Functor.bend`): it imports every
+module, so the package holds them all, each at its path here under
+`bend-squares/`. A pair of languages imports the modules it uses:
+
+```python
+import hhefesto-squares@1.0.0.0/bend-squares/Order.bend as O
+import hhefesto-squares@1.0.0.0/bend-squares/Square.bend as Q
+import hhefesto-squares@1.0.0.0/bend-squares/Galois.bend as K
+import hhefesto-squares@1.0.0.0/bend-squares/Adj.bend as A
+```
+
+Tested on 2026-12-08 with Bend 2.0.39, in a directory of its own with an
+empty `BEND_LIB`: a file importing only the package fetched its 25
+files, printed ALL PROOFS CHECK under `--verdict` and ran. The hub's
+versions have four parts (`1.0.0.0`), as `hhefesto-deck@1.0.0.0`.

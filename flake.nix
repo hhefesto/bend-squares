@@ -63,9 +63,9 @@
         inherit bend bend40;
         # the library's source, to copy beside a Bend program
         default = pkgs.runCommand "bend-squares" { } "mkdir -p $out; cp -r ${src}/. $out/";
-        # the package for the Bend hub, as it would be published (`bend
+        # the package for the Bend hub, as published (`bend
         # $(nix build .#hub --print-out-paths)/Functor.bend --publish
-        # NAME@VERSION`; NOT published): the entry over the library at
+        # hhefesto-squares@1.0.0.0`, 12-08): the entry over the library at
         # bend-squares/, the LICENSE beside the entry and the library
         hub = pkgs.runCommand "bend-squares-hub" { } ''
           mkdir -p $out/bend-squares
