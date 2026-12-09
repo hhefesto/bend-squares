@@ -1,0 +1,162 @@
+# The mutants: kind|||name|||file|||file checked|||old or def|||new or param|||why it is wrong
+# (mutants.zsh says how each is made and checked)
+
+# examples/cata: each law, a false variant
+sub|||cata.F.id|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  N.KId(~C.HTm, ~C.BTm, ~C.F, ~C.HId{}, ~C.BId{})|||  N.KId(~C.HTm, ~C.BTm, ~C.F, ~C.HId{}, ~C.BUnit{})|||F(HId) is BId, not BUnit
+sub|||cata.F.comp|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  N.KComp(~C.HTm, ~C.BTm, ~C.F, ~(g => f => C.HComp{g, f}), ~(g => f => C.BComp{g, f}))|||  N.KComp(~C.HTm, ~C.BTm, ~C.F, ~(g => f => C.HComp{g, f}), ~(g => f => C.BComp{f, g}))|||F keeps the order of a composite
+sub|||cata.F.fold|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||{C.F(C.HFold{z, s}) == C.BFold{C.F(z), C.F(s)} : C.BTm}|||{C.F(C.HFold{z, s}) == C.BFold{C.F(s), C.F(z)} : C.BTm}|||a fold's parts swapped
+sub|||cata.G.id|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  N.KId(~C.BTm, ~C.HTm, ~C.G, ~C.BId{}, ~C.HId{})|||  N.KId(~C.BTm, ~C.HTm, ~C.G, ~C.BId{}, ~C.HUnit{})|||G(BId) is HId
+sub|||cata.G.comp|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  N.KComp(~C.BTm, ~C.HTm, ~C.G, ~(g => f => C.BComp{g, f}), ~(g => f => C.HComp{g, f}))|||  N.KComp(~C.BTm, ~C.HTm, ~C.G, ~(g => f => C.BComp{g, f}), ~(g => f => C.HComp{f, g}))|||G keeps the order of a composite
+sub|||cata.G.fold|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||{C.G(C.BFold{z, s}) == C.HFold{C.G(z), C.G(s)} : C.HTm}|||{C.G(C.BFold{z, s}) == C.HFold{C.G(s), C.G(z)} : C.HTm}|||a fold's parts swapped
+sub|||cata.mh.id|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  N.MId(~C.HTm, ~C.HV, ~L.mh, ~C.HId{})|||  N.MId(~C.HTm, ~C.HV, ~L.mh, ~C.HUnit{})|||unit answers (), not its input
+sub|||cata.mh.comp|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  N.MComp(~C.HTm, ~C.HV, ~L.mh, ~(g => f => C.HComp{g, f}))|||  N.MComp(~C.HTm, ~C.HV, ~L.mh, ~(g => f => C.HComp{f, g}))|||a composite runs its right part first
+sub|||cata.mb.id|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  N.MId(~C.BTm, ~C.BV, ~L.mb, ~C.BId{})|||  N.MId(~C.BTm, ~C.BV, ~L.mb, ~C.BUnit{})|||unit answers (), not its input
+sub|||cata.mb.comp|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  N.MComp(~C.BTm, ~C.BV, ~L.mb, ~(g => f => C.BComp{g, f}))|||  N.MComp(~C.BTm, ~C.BV, ~L.mb, ~(g => f => C.BComp{f, g}))|||a composite runs its right part first
+sub|||cata.sq.comp|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  Q.Sq.at(~C.HTm, ~C.HV, ~C.HV, ~L.mh, ~C.BTm, ~C.BV, ~C.BV, ~L.mb, ~C.F, ~C.enc, ~C.enc, C.HComp{g, f})|||  Q.Sq.at(~C.HTm, ~C.HV, ~C.HV, ~L.mh, ~C.BTm, ~C.BV, ~C.BV, ~L.mb, ~C.F.tot, ~C.enc, ~C.enc, C.HComp{g, f})|||F.tot has no square at x mod 0
+sub|||cata.F.mono|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F(p), C.F(q))|||  O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F(q), C.F(p))|||the order reversed
+sub|||cata.F.refl|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)|||  O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, q, p)|||the order reversed
+sub|||cata.sq.F|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  Q.Sq.at(~C.HTm, ~C.HV, ~C.HV, ~L.mh, ~C.BTm, ~C.BV, ~C.BV, ~L.mb, ~C.F, ~C.enc, ~C.enc, h)|||  Q.Sq.at(~C.HTm, ~C.HV, ~C.HV, ~L.mh, ~C.BTm, ~C.BV, ~C.BV, ~L.mb, ~C.F.tot, ~C.enc, ~C.enc, h)|||F.tot answers 0 where x mod 0 errs
+sub|||cata.sq.G|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||~C.G, ~C.dec, ~C.dec, b)|||~C.G, ~C.dec, ~(v => C.HvUnit{}), b)|||answers are not ()
+sub|||cata.sq.GF|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||~(q => C.G(C.F(q)))|||~(q => C.G(C.F.tot(q)))|||G(F.tot(h)) answers where h errs
+sub|||cata.back.GF|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Same(~C.HTm, ~C.HV, ~C.HV, ~L.mh, C.G(C.F(h)), h)|||  O.Same(~C.HTm, ~C.HV, ~C.HV, ~L.mh, C.G(C.F.tot(h)), h)|||G(F.tot(h)) answers where h errs
+sub|||cata.back.FG|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Same(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F(C.G(b)), b)|||  O.Same(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F.tot(C.G(b)), b)|||F.tot(G(b)) answers where a failing division fails
+sub|||cata.int.adj|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  K.HomL(~C.HTm, ~C.BTm, ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~C.F, ~C.G)|||  K.HomL(~L.ZTm, ~C.BTm, ~(p => q => O.Le(~L.ZTm, ~C.ZV, ~C.ZV, ~L.mz, p, q)), ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~L.Fz, ~L.Gz)|||F -| G at Int: false, off by -1 (int.not.left)
+sub|||cata.adj.FG.r|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  K.HomR(~C.HTm, ~C.BTm, ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~C.F, ~C.G)|||  K.HomR(~C.HTm, ~C.BTm, ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~C.F.tot, ~C.G)|||F.tot is no left adjoint (tot.not.left)
+sub|||cata.unit|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, h, C.G(C.F(h)))|||  O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, h, C.HErr{})|||the identity answers, an error does not
+sub|||cata.counit|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F(C.G(b)), b)|||  O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F(C.G(b)), C.BFail{})|||the identity answers, a failure does not
+sub|||cata.adj.GF.l|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  K.HomL(~C.BTm, ~C.HTm, ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~C.G, ~C.F)|||  K.HomR(~C.BTm, ~C.HTm, ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~C.G, ~C.F.tot)|||b <= F.tot(h0) does not give G(b) <= h0
+sub|||cata.adj.GF.r|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  K.HomR(~C.BTm, ~C.HTm, ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~C.G, ~C.F)|||  K.HomR(~C.BTm, ~C.HTm, ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~C.G, ~C.F.tot)|||b <= F.tot(h0) does not give G(b) <= h0
+sub|||cata.unit.inv|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, C.G(C.F(h)), h)|||  O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, C.G(C.F.tot(h)), h)|||G(F.tot(h0)) answers 0 at 0, h0 errs
+sub|||cata.counit.inv|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, b, C.F(C.G(b)))|||  O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F.tot(C.G(b)), b)|||F.tot(G(b)) answers where b fails
+sub|||cata.tot.below|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, L.h0(), C.G(L.b7()))|||  O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, C.G(L.b7()), L.h0())|||7 is an answer, h0 has none
+sub|||cata.tot.not|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  for le: O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F.tot(L.h0()), L.b7())|||  for le: O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, C.F(L.h0()), L.b7())|||F(h0) fails everywhere, so it is below b7: the refutation is false
+sub|||cata.tot.not.left|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  for hr: K.HomR(~C.HTm, ~C.BTm, ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~C.F.tot, ~C.G)|||  for hr: K.HomR(~C.HTm, ~C.BTm, ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~C.F, ~C.G)|||F -| G does hold: refuting it is false
+sub|||cata.int.unit.not|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  for le: O.Le(~L.ZTm, ~C.ZV, ~C.ZV, ~L.mz, L.ZH{C.HId{}}, L.Gz(L.Fz(L.ZH{C.HId{}})))|||  for le: O.Le(~L.ZTm, ~C.ZV, ~C.ZV, ~L.mz, L.ZG{C.HId{}}, L.Gz(L.Fz(L.ZG{C.HId{}})))|||the unit at G's own Haskell holds: refuting it is false
+sub|||cata.int.not.left|||examples/cata/LAWS.bend|||examples/cata/PROOF.bend|||  for hl: K.HomL(~L.ZTm, ~C.BTm, ~(p => q => O.Le(~L.ZTm, ~C.ZV, ~C.ZV, ~L.mz, p, q)), ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~L.Fz, ~L.Gz)|||  for hl: K.HomL(~C.HTm, ~C.BTm, ~(p => q => O.Le(~C.HTm, ~C.HV, ~C.HV, ~L.mh, p, q)), ~(p => q => O.Le(~C.BTm, ~C.BV, ~C.BV, ~L.mb, p, q)), ~C.F, ~C.G)|||F -| G at Natural holds: refuting it is false
+
+# examples/ana: each law, a false variant
+sub|||ana.app.assoc|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{List.append(&2, O, List.append(&2, O, a, b), c) == List.append(&2, O, a, List.append(&2, O, b, c)) : List<&2, O>}|||{List.append(&2, O, List.append(&2, O, a, b), c) == List.append(&2, O, a, List.append(&2, O, c, b)) : List<&2, O>}|||b and c swapped
+sub|||ana.low.app|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.low(~O, List.append(&2, K.L<O>, k, l)) == List.append(&2, O, K.low(~O, k), K.low(~O, l)) : List<&2, O>}|||{K.low(~O, List.append(&2, K.L<O>, k, l)) == List.append(&2, O, K.low(~O, l), K.low(~O, k)) : List<&2, O>}|||the two programs swapped
+sub|||ana.run.app|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||== K.mean(~O, ~X, ~step, q, K.mean(~O, ~X, ~step, p, s)) : X}|||== K.mean(~O, ~X, ~step, p, K.mean(~O, ~X, ~step, q, s)) : X}|||ops need not commute
+sub|||ana.push.low|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.low(~O, K.push(~O, ~fuse, x, ks)) == x <> K.low(~O, ks) : List<&2, O>}|||{K.low(~O, K.push(~O, ~fuse, x, ks)) == x <> x <> K.low(~O, ks) : List<&2, O>}|||the op once, not twice
+sub|||ana.low.C|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.low(~O, K.C(~O, ~fuse, p)) == p : List<&2, O>}|||{K.low(~O, K.C(~O, ~fuse, p)) == List.reverse(&2, O, p) : List<&2, O>}|||compiling keeps the order
+sub|||ana.C.hom|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||== K.join(~O, ~fuse, K.C(~O, ~fuse, p), K.C(~O, ~fuse, q)) : List<&2, K.L<O>>}|||== K.join(~O, ~fuse, K.C(~O, ~fuse, q), K.C(~O, ~fuse, p)) : List<&2, K.L<O>>}|||the two programs swapped
+sub|||ana.join.low|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.low(~O, K.join(~O, ~fuse, k, l)) == List.append(&2, O, K.low(~O, k), K.low(~O, l)) : List<&2, O>}|||{K.low(~O, K.join(~O, ~fuse, k, l)) == List.append(&2, O, K.low(~O, l), K.low(~O, k)) : List<&2, O>}|||the two programs swapped
+sub|||ana.run.C|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.run(~O, ~X, ~step, K.C(~O, ~fuse, p), s) == K.mean(~O, ~X, ~step, p, s) : X}|||{K.run(~O, ~X, ~step, K.C(~O, ~fuse, p), s) == s : X}|||a program changes the store
+sub|||ana.sq.C|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||  Q.Sq.at(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), ~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), ~(p => K.C(~O, ~fuse, p)), ~(s => s), ~(s => s), p)|||  Q.Sq.at(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), ~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), ~(p => K.C(~O, ~fuse, Nil{})), ~(s => s), ~(s => s), p)|||the empty kernel program means the identity
+sub|||ana.sq.low|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||  Q.Sq.at(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), ~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), ~(k => K.low(~O, k)), ~(s => s), ~(s => s), k)|||  Q.Sq.at(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), ~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), ~(k => K.low(~O, Nil{})), ~(s => s), ~(s => s), k)|||the empty program means the identity
+sub|||ana.adj.C.low.l|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||  G.HomL(~List<&2, O>, ~List<&2, K.L<O>>, ~(p => q => O.Le(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), p, q)), ~(p => q => O.Le(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), p, q)), ~(p => K.C(~O, ~fuse, p)), ~(k => K.low(~O, k)))|||  G.HomL(~List<&2, O>, ~List<&2, K.L<O>>, ~(p => q => O.Le(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), p, q)), ~(p => q => O.Le(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), p, q)), ~(p => K.C(~O, ~fuse, Nil{})), ~(k => K.low(~O, k)))|||C(h) emptied: [] <= [] does not give h <= []
+sub|||ana.adj.C.low.r|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||  G.HomR(~List<&2, O>, ~List<&2, K.L<O>>, ~(p => q => O.Le(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), p, q)), ~(p => q => O.Le(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), p, q)), ~(p => K.C(~O, ~fuse, p)), ~(k => K.low(~O, k)))|||  G.HomR(~List<&2, O>, ~List<&2, K.L<O>>, ~(p => q => O.Le(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), p, q)), ~(p => q => O.Le(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), p, q)), ~(p => K.C(~O, ~fuse, Nil{})), ~(k => K.low(~O, k)))|||h <= low(b) does not give [] <= b
+sub|||ana.adj.low.C.l|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||  G.HomL(~List<&2, K.L<O>>, ~List<&2, O>, ~(p => q => O.Le(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), p, q)), ~(p => q => O.Le(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), p, q)), ~(k => K.low(~O, k)), ~(p => K.C(~O, ~fuse, p)))|||  G.HomL(~List<&2, K.L<O>>, ~List<&2, O>, ~(p => q => O.Le(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), p, q)), ~(p => q => O.Le(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), p, q)), ~(k => K.low(~O, k)), ~(p => K.C(~O, ~fuse, Nil{})))|||low(b) <= h does not give b <= []
+sub|||ana.adj.low.C.r|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||  G.HomR(~List<&2, K.L<O>>, ~List<&2, O>, ~(p => q => O.Le(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), p, q)), ~(p => q => O.Le(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), p, q)), ~(k => K.low(~O, k)), ~(p => K.C(~O, ~fuse, p)))|||  G.HomR(~List<&2, K.L<O>>, ~List<&2, O>, ~(p => q => O.Le(~List<&2, K.L<O>>, ~X, ~X, ~(k => s => K.mK(~O, ~X, ~step, k, s)), p, q)), ~(p => q => O.Le(~List<&2, O>, ~X, ~X, ~(p => s => K.mP(~O, ~X, ~step, p, s)), p, q)), ~(k => K.low(~O, k)), ~(p => K.C(~O, ~fuse, Nil{})))|||b <= [] does not give low(b) <= h
+sub|||ana.t.low.ext|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.t.low(ks) == P.ext(~K.L<K.Op>, ~List<&2, K.Op>, ~K.t.app, ~Nil{}, ~K.t.ops, ks) : List<&2, K.Op>}|||{K.t.low(ks) == P.ext(~K.L<K.Op>, ~List<&2, K.Op>, ~(k => l => K.t.app(l, k)), ~Nil{}, ~K.t.ops, ks) : List<&2, K.Op>}|||a fold that puts each launch last reverses the launches
+sub|||ana.t.low.app|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.t.low(List.append(&2, K.L<K.Op>, k, l)) == List.append(&2, K.Op, K.t.low(k), K.t.low(l)) : List<&2, K.Op>}|||{K.t.low(List.append(&2, K.L<K.Op>, k, l)) == List.append(&2, K.Op, K.t.low(l), K.t.low(k)) : List<&2, K.Op>}|||the two programs swapped
+sub|||ana.t.C.ext|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.t.C(p) == P.ext(~K.Op, ~List<&2, K.L<K.Op>>, ~K.t.join, ~Nil{}, ~K.t.gen, p) : List<&2, K.L<K.Op>>}|||{K.t.C(p) == P.ext(~K.Op, ~List<&2, K.L<K.Op>>, ~(k => l => K.t.join(l, k)), ~Nil{}, ~K.t.gen, p) : List<&2, K.L<K.Op>>}|||joining each op last reverses the program
+sub|||ana.t.run.C|||examples/ana/LAWS.bend|||examples/ana/PROOF.bend|||{K.t.run(K.t.C(p), s) == P.act(~K.Op, ~Nat, ~K.t.step, p, s) : Nat}|||{K.t.run(K.t.C(p), s) == s : Nat}|||add 1 changes the store
+
+# examples/bendbis: each law, a false variant
+sub|||bendbis.fold.app|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||{W.lower(W.app(p, q)) == W.app(W.lower(p), W.lower(q)) : List<&2, W.Decl>}|||{W.lower(W.app(p, q)) == W.app(W.lower(q), W.lower(p)) : List<&2, W.Decl>}|||the two programs swapped
+sub|||bendbis.fold.idem|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||{W.lower(W.lower(p)) == W.lower(p) : List<&2, W.Decl>}|||{W.lower(W.lower(p)) == p : List<&2, W.Decl>}|||import F64 lowers to its definition
+sub|||bendbis.fold.plain|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  for +e: {W.plain(p) == True{} : Bool}|||  for +e: {W.plain(p) == W.plain(p) : Bool}|||a program with an addition is not its own lowering
+sub|||bendbis.F.mono|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, W.F(u), W.F(w))|||  O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, W.F(w), W.F(u))|||the order reversed
+sub|||bendbis.F.refl|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, u, w)|||  O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, w, u)|||the order reversed
+sub|||bendbis.sq.F|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||~W.mb, ~W.F, ~(x => x), ~(v => v), u)|||~W.mb, ~(u => [W.DF64{}]), ~(x => x), ~(v => v), u)|||F64 alone means its definition, not every program
+sub|||bendbis.sq.G|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||~W.mu, ~W.G, ~(x => x), ~(v => v), q)|||~W.mu, ~(q => W.G(Nil{})), ~(x => x), ~(v => v), q)|||the empty program means no definitions
+sub|||bendbis.back.GF|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||{W.Up.prog(W.G(W.F(u))) == W.Up.prog(u) : List<&2, W.Decl>}|||{W.Up.prog(W.G(W.F(u))) == [W.DF64{}] : List<&2, W.Decl>}|||a lowering has no addition
+sub|||bendbis.back.GF.same|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  O.Same(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, W.G(W.F(u)), u)|||  O.Same(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, W.G(W.F(u)), W.G([W.DF64{}]))|||not every program means F64's definition
+sub|||bendbis.back.FG|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  O.Same(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, W.F(W.G(q)), q)|||  O.Same(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, W.F(W.G(q)), [W.DDef{1n}])|||not every program means def 1
+sub|||bendbis.FG.not|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  for e: {W.F(W.G([W.DF64{}])) == [W.DF64{}] : List<&2, W.Decl>}|||  for e: {W.F(W.G([W.DDef{1n}])) == [W.DDef{1n}] : List<&2, W.Decl>}|||a plain program is its own lowering: refuting it is false
+sub|||bendbis.adj.FG.l|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  K.HomL(~W.Up, ~List<&2, W.Decl>, ~(p => q => O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, p, q)), ~(p => q => O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, p, q)), ~W.F, ~W.G)|||  K.HomL(~W.Up, ~List<&2, W.Decl>, ~(p => q => O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, p, q)), ~(p => q => O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, p, q)), ~W.F, ~(q => W.G(Nil{})))|||G emptied: F(u) <= b does not give u <= G([])
+sub|||bendbis.adj.FG.r|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  K.HomR(~W.Up, ~List<&2, W.Decl>, ~(p => q => O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, p, q)), ~(p => q => O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, p, q)), ~W.F, ~W.G)|||  K.HomR(~W.Up, ~List<&2, W.Decl>, ~(p => q => O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, p, q)), ~(p => q => O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, p, q)), ~W.F, ~(q => W.G(Nil{})))|||G emptied: u <= G([]) does not give F(u) <= b
+sub|||bendbis.unit|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, u, W.G(W.F(u)))|||  O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, u, W.G(Nil{}))|||a program with a def is not below the empty one
+sub|||bendbis.counit|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, W.F(W.G(q)), q)|||  O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, W.F(W.G(q)), Nil{})|||a program with a def is not below the empty one
+sub|||bendbis.adj.GF.l|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  K.HomL(~List<&2, W.Decl>, ~W.Up, ~(p => q => O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, p, q)), ~(p => q => O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, p, q)), ~W.G, ~W.F)|||  K.HomL(~List<&2, W.Decl>, ~W.Up, ~(p => q => O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, p, q)), ~(p => q => O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, p, q)), ~W.G, ~(u => Nil{}))|||F emptied
+sub|||bendbis.adj.GF.r|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  K.HomR(~List<&2, W.Decl>, ~W.Up, ~(p => q => O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, p, q)), ~(p => q => O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, p, q)), ~W.G, ~W.F)|||  K.HomR(~List<&2, W.Decl>, ~W.Up, ~(p => q => O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, p, q)), ~(p => q => O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, p, q)), ~W.G, ~(u => Nil{}))|||F emptied
+sub|||bendbis.unit.inv|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, W.G(W.F(u)), u)|||  O.Le(~W.Up, ~Unit, ~List<&2, Nat>, ~W.mu, W.G([W.DF64{}]), u)|||F64's definition is not below every program
+sub|||bendbis.counit.inv|||examples/bendbis/LAWS.bend|||examples/bendbis/PROOF.bend|||  O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, q, W.F(W.G(q)))|||  O.Le(~List<&2, W.Decl>, ~Unit, ~List<&2, Nat>, ~W.mb, q, [W.DF64{}])|||not every program means F64's definition
+
+# examples/stack: each law, a false variant
+sub|||stack.exec.app|||examples/stack/LAWS.bend|||examples/stack/PROOF.bend|||Maybe.bind(&2, List<&2, Nat>, List<&2, Nat>, S.exec(p, x, s), s2 => S.exec(q, x, s2))|||Maybe.bind(&2, List<&2, Nat>, List<&2, Nat>, S.exec(q, x, s), s2 => S.exec(p, x, s2))|||the two programs swapped
+sub|||stack.sq.cf|||examples/stack/LAWS.bend|||examples/stack/PROOF.bend|||~S.me, ~S.cf, ~S.idn, ~S.idn, e)|||~S.me, ~(e => S.Num{0n}), ~S.idn, ~S.idn, e)|||not every expression means 0
+sub|||stack.sq.comp|||examples/stack/LAWS.bend|||examples/stack/PROOF.bend|||~S.ms, ~S.comp, ~S.St0, ~S.one, e)|||~S.ms, ~S.comp, ~S.St0, ~(v => [v, v]), e)|||the code leaves the value once
+sub|||stack.sq.pipe|||examples/stack/LAWS.bend|||examples/stack/PROOF.bend|||~(q => S.comp(S.cf(q)))|||~(q => S.comp(S.Num{0n}))|||not every expression means 0
+sub|||stack.comp.back|||examples/stack/LAWS.bend|||examples/stack/PROOF.bend|||~S.comp, ~S.St.x, ~S.top, q)|||~S.comp, ~S.St.x, ~(s => 0n), q)|||the top of the stack is the value, not 0
+sub|||stack.cf.mono|||examples/stack/LAWS.bend|||examples/stack/PROOF.bend|||  O.Le(~S.Ex, ~Nat, ~Nat, ~S.me, S.cf(p), S.cf(q))|||  O.Le(~S.Ex, ~Nat, ~Nat, ~S.me, S.cf(p), S.Num{0n})|||p <= q does not make cf(p) mean 0
+sub|||stack.comp.refl|||examples/stack/LAWS.bend|||examples/stack/PROOF.bend|||  O.Le(~S.Ex, ~Nat, ~Nat, ~S.me, p, q)|||  O.Le(~S.Ex, ~Nat, ~Nat, ~S.me, p, S.Num{0n})|||comp(p) <= comp(q) does not make p mean 0
+
+# the library: each lemma, a hypothesis it needs made vacuous (H: Empty -> T),
+# or, where it has none, a false statement
+drop|||Order.le.trans|||Order.bend|||Order.bend|||le.trans|||g|||p <= q alone does not give p <= r
+drop|||Order.le.same|||Order.bend|||Order.bend|||le.same|||s|||p and q need not be below each other
+drop|||Order.same.sym|||Order.bend|||Order.bend|||same.sym|||s|||two programs need not mean the same
+drop|||Order.same.trans|||Order.bend|||Order.bend|||same.trans|||t|||p and r need not mean the same
+drop|||Order.le.bot|||Order.bend|||Order.bend|||le.bot|||no|||a program that answers is not below every program
+drop|||Order.none.some|||Order.bend|||Order.bend|||none.some|||e|||Empty is not provable
+drop|||Order.some.inj|||Order.bend|||Order.bend|||some.inj|||e|||two values need not be equal
+drop|||Order.mapM.inv|||Order.bend|||Order.bend|||mapM.inv|||dl|||without a left inverse a value is not found again
+drop|||Order.mapM.back|||Order.bend|||Order.bend|||mapM.back|||dl|||without a left inverse a value does not come back
+drop|||Order.mapM.ret|||Order.bend|||Order.bend|||mapM.ret|||fi|||a map that moves values moves answers
+drop|||Order.bind.sq|||Order.bend|||Order.bend|||bind.sq|||ih|||continuations that disagree make binds that disagree
+sub|||order.le.refl|||Order.bend|||Order.bend|||-p: S) -> Le(~S, ~X, ~Y, ~m, p, p):|||-p: S, -q: S) -> Le(~S, ~X, ~Y, ~m, p, q):|||a program is not below every program
+sub|||order.mapM.id|||Order.bend|||Order.bend|||{mapM(~A, ~A, ~(v => v), r) == r : Maybe<&2, A>}|||{mapM(~A, ~A, ~(v => v), r) == None{} : Maybe<&2, A>}|||an answer through the identity is itself, not None
+sub|||order.mapM.comp|||Order.bend|||Order.bend|||== mapM(~A, ~C, ~(v => g(f(v))), r) : Maybe<&2, C>}|||== mapM(~A, ~C, ~(v => g(f(v))), None{}) : Maybe<&2, C>}|||an answer is not None
+drop|||Square.sq.ref|||Square.bend|||Square.bend|||sq.ref|||sq|||a translation need not refine
+drop|||Square.sq.back|||Square.bend|||Square.bend|||sq.back|||as|||without a way back on inputs, T(p) may answer where p does not
+drop|||Square.sq.comp|||Square.bend|||Square.bend|||sq.comp|||s2|||U need not have a square
+drop|||Square.ref.comp|||Square.bend|||Square.bend|||ref.comp|||r2|||U need not refine
+drop|||Square.back.comp|||Square.bend|||Square.bend|||back.comp|||k2|||U need not answer only what its programs answer
+sub|||square.sq.id|||Square.bend|||Square.bend|||+p: S) -> Sq.at(~S, ~X, ~Y, ~m, ~S, ~X, ~Y, ~m, ~(q => q), ~(x => x), ~(v => v), p):|||~m2: S -> X -> Maybe<&2, Y>, +p: S) -> Sq.at(~S, ~X, ~Y, ~m, ~S, ~X, ~Y, ~m2, ~(q => q), ~(x => x), ~(v => v), p):|||two meanings of one syntax need not agree
+sub|||square.ref.id|||Square.bend|||Square.bend|||-p: S) -> Ref.at(~S, ~X, ~Y, ~m, ~S, ~X, ~Y, ~m, ~(q => q), ~(x => x), ~(v => v), p):|||~m2: S -> X -> Maybe<&2, Y>, -p: S) -> Ref.at(~S, ~X, ~Y, ~m, ~S, ~X, ~Y, ~m2, ~(q => q), ~(x => x), ~(v => v), p):|||two meanings of one syntax need not agree
+sub|||square.back.id|||Square.bend|||Square.bend|||-p: S) -> Back.at(~S, ~X, ~Y, ~m, ~S, ~X, ~Y, ~m, ~(q => q), ~(x => x), ~(v => v), p):|||~m2: S -> X -> Maybe<&2, Y>, -p: S) -> Back.at(~S, ~X, ~Y, ~m, ~S, ~X, ~Y, ~m2, ~(q => q), ~(x => x), ~(v => v), p):|||two meanings of one syntax need not agree
+drop|||Functor.fun.mono|||Functor.bend|||Functor.bend|||fun.mono|||kp|||T(p) may answer more than p
+drop|||Functor.fun.refl|||Functor.bend|||Functor.bend|||fun.refl|||kq|||T(q) may answer more than q
+drop|||Functor.sq.at.id|||Functor.bend|||Functor.bend|||sq.at.id|||ki|||T need not take the identity to the identity
+drop|||Functor.sq.at.comp|||Functor.bend|||Functor.bend|||sq.at.comp|||kc|||T need not keep composition
+drop|||Functor.keep.comp.id|||Functor.bend|||Functor.bend|||keep.comp.id|||k2|||U need not keep identities
+drop|||Functor.keep.comp|||Functor.bend|||Functor.bend|||keep.comp|||k2|||U need not keep composition
+drop|||Back.back.nose|||Back.bend|||Back.bend|||back.nose|||gf|||G(F(p)) need not be p
+drop|||Back.F.inj|||Back.bend|||Back.bend|||F.inj|||gfq|||F need not be one to one
+drop|||Back.G.onto|||Back.bend|||Back.bend|||G.onto|||gf|||G need not be onto
+drop|||Back.back.same|||Back.bend|||Back.bend|||back.same|||su|||U need not have a square
+drop|||Galois.gc.l|||Galois.bend|||Galois.bend|||gc.l|||u|||without the unit, no left half
+drop|||Galois.gc.r|||Galois.bend|||Galois.bend|||gc.r|||c|||without the counit, no right half
+drop|||Galois.adj.unit|||Galois.bend|||Galois.bend|||adj.unit|||l|||without the left half, no unit
+drop|||Galois.adj.counit|||Galois.bend|||Galois.bend|||adj.counit|||r|||without the right half, no counit
+drop|||Galois.adj.F.mono|||Galois.bend|||Galois.bend|||adj.F.mono|||u|||F need not be monotone
+drop|||Galois.adj.G.mono|||Galois.bend|||Galois.bend|||adj.G.mono|||c|||G need not be monotone
+drop|||Galois.tri.F.up|||Galois.bend|||Galois.bend|||tri.F.up|||u|||F(a) need not be below F(G(F(a)))
+drop|||Galois.tri.F.dn|||Galois.bend|||Galois.bend|||tri.F.dn|||c|||F(G(F(a))) need not be below F(a)
+drop|||Galois.tri.G.up|||Galois.bend|||Galois.bend|||tri.G.up|||u|||G(b) need not be below G(F(G(b)))
+drop|||Galois.tri.G.dn|||Galois.bend|||Galois.bend|||tri.G.dn|||c|||G(F(G(b))) need not be below G(b)
+drop|||Galois.adj.comp.l|||Galois.bend|||Galois.bend|||adj.comp.l|||l2|||F2 need not be a left adjoint
+drop|||Galois.adj.comp.r|||Galois.bend|||Galois.bend|||adj.comp.r|||r2|||F2 need not be a left adjoint
+drop|||Galois.adj.uniq|||Galois.bend|||Galois.bend|||adj.uniq|||l2|||G2 need not be a right adjoint
+drop|||Galois.equiv.l|||Galois.bend|||Galois.bend|||equiv.l|||ci|||without the counit inverse, G need not be a left adjoint of F
+drop|||Galois.equiv.r|||Galois.bend|||Galois.bend|||equiv.r|||ui|||without the unit inverse, F need not be a right adjoint of G
+drop|||Adj.adj.l|||Adj.bend|||Adj.bend|||adj.l|||rg|||G need not refine
+drop|||Adj.adj.r|||Adj.bend|||Adj.bend|||adj.r|||kg|||G(b) may answer more than b
+drop|||Adj.adj.unit|||Adj.bend|||Adj.bend|||adj.unit|||rg|||G need not refine
+drop|||Adj.adj.counit|||Adj.bend|||Adj.bend|||adj.counit|||kf|||F(G(b)) may answer more than G(b)
+drop|||Adj.adj.homL|||Adj.bend|||Adj.bend|||adj.homL|||rg|||G need not refine
+drop|||Adj.adj.homR|||Adj.bend|||Adj.bend|||adj.homR|||kg|||G need not answer only what its programs answer
+drop|||Adj.sq.adj.l|||Adj.bend|||Adj.bend|||sq.adj.l|||de|||inputs need not come back
+drop|||Adj.sq.adj.r|||Adj.bend|||Adj.bend|||sq.adj.r|||sg|||G need not have a square
+drop|||Adj.le.not|||Adj.bend|||Adj.bend|||le.not|||nq|||q may answer v
+drop|||Adj.adj.not.r|||Adj.bend|||Adj.bend|||adj.not.r|||not|||F(h) may be below b
+drop|||Adj.adj.not.l|||Adj.bend|||Adj.bend|||adj.not.l|||not|||h may be below G(F(h))
+drop|||Equiv.eq.FG.l|||Equiv.bend|||Equiv.bend|||eq.FG.l|||sg|||G need not have a square
+drop|||Equiv.eq.FG.r|||Equiv.bend|||Equiv.bend|||eq.FG.r|||sg|||G need not have a square
+drop|||Equiv.eq.GF.l|||Equiv.bend|||Equiv.bend|||eq.GF.l|||sf|||F need not have a square
+drop|||Equiv.eq.GF.r|||Equiv.bend|||Equiv.bend|||eq.GF.r|||sf|||F need not have a square
+drop|||Equiv.unit.inv|||Equiv.bend|||Equiv.bend|||unit.inv|||sg|||G need not have a square
+drop|||Equiv.counit.inv|||Equiv.bend|||Equiv.bend|||counit.inv|||sf|||F need not have a square
+drop|||Free.ext.app|||Free.bend|||Free.bend|||ext.app|||~assoc|||without associativity the fold is no homomorphism
+drop|||Free.ext.one|||Free.bend|||Free.bend|||ext.one|||ru|||without a right unit, ext([x]) is op(f(x), e), not f(x)
+drop|||Free.ext.uniq|||Free.bend|||Free.bend|||ext.uniq|||~hc|||another map may agree at [] and nowhere else
+drop|||Free.hom.ext|||Free.bend|||Free.bend|||hom.ext|||~h1|||a homomorphism may send an op elsewhere
+drop|||Free.ext.post|||Free.bend|||Free.bend|||ext.post|||~kop|||k need not be a homomorphism
+drop|||Free.act.uniq|||Free.bend|||Free.bend|||act.uniq|||~hc|||another map may agree at [] and nowhere else
+drop|||Free.compile.ok|||Free.bend|||Free.bend|||compile.ok|||~rg|||an op may compile to something that runs otherwise
+drop|||Free.ops.sq|||Free.bend|||Free.bend|||ops.sq|||~sq1|||an op may translate to a program that runs otherwise
+drop|||Free.ops.Sq|||Free.bend|||Free.bend|||ops.Sq|||~sq1|||an op may translate to a program that runs otherwise
+sub|||free.act.app|||Free.bend|||Free.bend|||== act(~A, ~X, ~step, ys, act(~A, ~X, ~step, xs, s)) : X}:|||== act(~A, ~X, ~step, xs, act(~A, ~X, ~step, ys, s)) : X}:|||steps need not commute
