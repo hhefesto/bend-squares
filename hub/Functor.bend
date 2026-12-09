@@ -6,11 +6,11 @@
 #
 # A pair of languages imports the modules it uses, e.g.
 #
-#   import hhefesto-squares@1.0.0/bend-squares/Order.bend as O
-#   import hhefesto-squares@1.0.0/bend-squares/Square.bend as Q
-#   import hhefesto-squares@1.0.0/bend-squares/Equiv.bend as E
+#   import hhefesto-squares@1.0.0.0/bend-squares/Order.bend as O
+#   import hhefesto-squares@1.0.0.0/bend-squares/Square.bend as Q
+#   import hhefesto-squares@1.0.0.0/bend-squares/Equiv.bend as E
 #
-# (the name is a proposal; nothing is published). README.md says what each
+# (the source: https://github.com/hhefesto/bend-squares). README.md says what each
 # module means and how to instantiate it. Bend 2.0.39.
 
 import Base
@@ -29,4 +29,4 @@ import ./bend-squares/examples/stack/PROOF.bend as Stack
 
 # The package's version.
 def version() -> String:
-  "1.0.0"
+  "1.0.0.0"
